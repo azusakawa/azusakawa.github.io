@@ -7,42 +7,93 @@
 <meta name="description" content="azusakawa 的作品彙整">
 <style>
   :root {
-    --bg:#f6f7f9; --text:#1c2733; --muted:#6b7684;
-    --border:#e3e8ee; --accent:#0b6bcb; --hover:#f5f8fb;
+    --bg:#fafaf8; --surface:#ffffff; --text:#1a1a1a; --muted:#6e6e6e;
+    --border:#e8e6e1; --accent:#1a1a1a; --accent-soft:#f0eeea;
+    --shadow:0 1px 3px rgba(0,0,0,.04), 0 4px 12px rgba(0,0,0,.03);
+    --shadow-hover:0 2px 8px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.05);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg:#101418; --text:#e8edf2; --muted:#9aa5b1;
-      --border:#2a323b; --accent:#4da3ff; --hover:#202830;
+      --bg:#0f0f0f; --surface:#171717; --text:#f0ede8; --muted:#8a8a8a;
+      --border:#262626; --accent:#f0ede8; --accent-soft:#1f1f1f;
+      --shadow:0 1px 3px rgba(0,0,0,.2), 0 4px 12px rgba(0,0,0,.15);
+      --shadow-hover:0 2px 8px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
     }
   }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--text);
-    font-family:-apple-system,"Segoe UI","Microsoft JhengHei",Roboto,"Noto Sans TC",sans-serif; line-height:1.5; }
-  .wrap { max-width:720px; margin:0 auto; padding:56px 20px 72px; }
-  header { margin-bottom:36px; }
-  header h1 { font-size:1.5rem; margin:0 0 4px; letter-spacing:.01em; }
-  header p { color:var(--muted); margin:0; font-size:.9rem; }
-  .list { border-top:1px solid var(--border); }
-  .item { display:flex; align-items:flex-start; gap:16px; padding:18px 6px;
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body {
+    background:var(--bg); color:var(--text);
+    font-family:"Inter",-apple-system,"Segoe UI","Microsoft JhengHei",Roboto,"Noto Sans TC",sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  .wrap { max-width:680px; margin:0 auto; padding:80px 24px 96px; }
+
+  /* Header */
+  header { margin-bottom:56px; animation:fadeUp .6s ease both; }
+  .eyebrow {
+    display:inline-block; font-size:.72rem; font-weight:500; letter-spacing:.12em;
+    text-transform:uppercase; color:var(--muted); margin-bottom:12px;
+  }
+  header h1 {
+    font-size:2.4rem; font-weight:600; letter-spacing:-.02em; line-height:1.15;
+    margin-bottom:8px;
+  }
+  header .tagline { color:var(--muted); font-size:.95rem; font-weight:400; }
+
+  /* List */
+  .list { border-top:1px solid var(--border); animation:fadeUp .6s ease .1s both; }
+  .item {
+    display:flex; align-items:center; gap:20px; padding:22px 16px;
     border-bottom:1px solid var(--border); text-decoration:none; color:inherit;
-    transition:background .12s ease; }
-  .item:hover { background:var(--hover); }
+    transition:all .2s cubic-bezier(.4,0,.2,1); position:relative;
+    border-radius:8px; margin:0 -16px;
+  }
+  .item:hover { background:var(--accent-soft); }
   .item .body { flex:1; min-width:0; }
-  .item .title { font-weight:600; font-size:1rem; }
-  .item .desc { color:var(--muted); font-size:.85rem; margin-top:3px; }
-  .item .arrow { color:var(--accent); font-size:1.05rem; flex-shrink:0; margin-top:2px;
-    transition:transform .12s ease; }
-  .item:hover .arrow { transform:translateX(3px); }
-  footer { margin-top:36px; color:var(--muted); font-size:.78rem; }
-  footer a { color:var(--accent); }
+  .item .title {
+    font-weight:500; font-size:1.05rem; letter-spacing:-.01em;
+    display:flex; align-items:center; gap:8px;
+  }
+  .item .title .badge {
+    font-size:.62rem; font-weight:500; letter-spacing:.05em; text-transform:uppercase;
+    padding:2px 6px; border-radius:4px; background:var(--accent-soft);
+    color:var(--muted); border:1px solid var(--border);
+  }
+  .item .desc { color:var(--muted); font-size:.875rem; margin-top:4px; line-height:1.5; }
+  .item .arrow {
+    color:var(--muted); font-size:1.2rem; flex-shrink:0;
+    transition:all .2s cubic-bezier(.4,0,.2,1); opacity:.5;
+  }
+  .item:hover .arrow { opacity:1; transform:translateX(4px); color:var(--text); }
+
+  /* Footer */
+  footer {
+    margin-top:56px; padding-top:24px; border-top:1px solid var(--border);
+    color:var(--muted); font-size:.8rem; animation:fadeUp .6s ease .2s both;
+  }
+  footer a { color:var(--text); text-decoration:none; border-bottom:1px solid var(--border); }
+  footer a:hover { border-bottom-color:var(--text); }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(12px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+
+  @media (max-width:480px) {
+    .wrap { padding:56px 20px 72px; }
+    header h1 { font-size:1.9rem; }
+    .item { padding:18px 12px; margin:0 -12px; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
+    <span class="eyebrow">Portfolio</span>
     <h1>azusakawa</h1>
-    <p>作品彙整</p>
+    <p class="tagline">作品彙整</p>
   </header>
   <div class="list" id="list"></div>
   <footer>© <a href="https://github.com/azusakawa">azusakawa</a></footer>
