@@ -26,4 +26,4 @@
 
 ## 部署
 
-GitHub Pages（user site），推送至 `main` 分支後自動發布於根網域 `https://azusakawa.github.io/`。
+GitHub Pages（user site），推送至 `main` 分支後自動發布於根網域 <a href="https://azusakawa.github.io/" target="_blank" rel="noopener">https://azusakawa.github.io/</a>。
