@@ -2,7 +2,7 @@
 
 個人作品彙整入口頁，收錄我所有的作品（網站、工具、應用程式），並連結至各作品的網站或原始碼。
 
-🔗 **線上查看：<a href="https://azusakawa.github.io/" target="_blank" rel="noopener">https://azusakawa.github.io/</a>**
+🔗 **線上查看：<a href="https://azusakawa.github.io/" target="_blank" rel="noopener">azusakawa.github.io</a>**
 
 ## 設計
 
