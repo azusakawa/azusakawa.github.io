@@ -96,7 +96,7 @@
     <p class="tagline">作品彙整</p>
   </header>
   <div class="list" id="list"></div>
-  <footer>© <a href="https://github.com/azusakawa">azusakawa</a></footer>
+  <footer>© <span id="year"></span> <a href="https://github.com/azusakawa">azusakawa</a></footer>
 </div>
 <script>
 const WORKS = [
@@ -156,6 +156,8 @@ for (const w of WORKS) {
   a.appendChild(arrow);
   list.appendChild(a);
 }
+
+document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
